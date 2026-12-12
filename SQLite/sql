@@ -1,1 +1,193 @@
+-- Criar banco de dados no SQLite com o nome locadora.db OK
+-- Criar Tabelas cliente, filme, aluguel e filme_aluguel com os datatypes adequados OK
+-- Inserir registros na tabela de clientes (10) e filmes(50)
 
+
+
+CREATE TABLE IF NOT EXISTS cliente (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	nome VARCHAR,
+	telefone number,
+	email VARCHAR,
+	cpf integer	
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_cliente_cpf
+on cliente(cpf);
+
+CREATE TABLE IF NOT EXISTS filme (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	titulo text,
+	genero text,
+	ano SMALLINT,
+	valor DECIMAL(10,2)
+);
+
+CREATE TABLE IF NOT EXISTS aluguel (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	data_aluguel text,
+	data_devolucao text,
+	quantidade int,
+	valor_total DECIMAL(10,2),
+	id_cliente integer
+);
+
+create table IF NOT EXISTS filme_alugel (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	id_filme integer,
+	id_aluguel integer,
+	quantidade int
+);
+
+INSERT INTO cliente
+(nome, telefone, email, cpf)
+VALUES
+("Oriana",  "1234567890",   "oriana@gmail.com", 123321456),
+("Diana",   "789456123",    "diana@gmail.com", 234567890),
+("Bruno",   "123789456",    "bruno@gmail.com", 345678901),
+("Alcides", "0123789456",   "alcides@gmail.com", 456789012),
+("Manuel",  "159753467",    "manuel@gmail.com", 567890123),
+("Jose",    "156789432",    "jose@gmail.com", 678901234),
+("Paulo",   "75423156749",  "paulo@gmail.com", 789012345),
+("Gabriel", "47854235468",  "gabriel@gmail.com", 890123456),
+("Lourdes", "478526587945", "lourdes@gmail.com", 901234567),
+("Jessica", "78544526476",  "jessica@gmail.com", 123456789);
+
+
+
+
+INSERT INTO filme
+(titulo, genero, ano, valor)
+VALUES
+('O Último Destino', 'Ação', 2018, 19.90),
+('Noite Sem Fim', 'Suspense', 2020, 24.50),
+('Amor em Paris', 'Romance', 2019, 17.90),
+('A Floresta Perdida', 'Aventura', 2021, 29.90),
+('Mistério na Mansão', 'Terror', 2017, 15.00),
+('Código Secreto', 'Ação', 2022, 34.90),
+('Entre Amigos', 'Comédia', 2016, 14.90),
+('A Grande Jornada', 'Aventura', 2023, 39.90),
+('Destino Final', 'Suspense', 2015, 12.90),
+('Heróis da Cidade', 'Ação', 2020, 25.90),
+('O Cientista', 'Ficção Científica', 2021, 31.50),
+('Planeta Vermelho', 'Ficção Científica', 2024, 42.90),
+('Risos Garantidos', 'Comédia', 2019, 18.50),
+('A Última Carta', 'Drama', 2018, 16.90),
+('Segredos do Passado', 'Drama', 2022, 28.90),
+('Mar Aberto', 'Aventura', 2021, 27.50),
+('Operação Relâmpago', 'Ação', 2023, 36.90),
+('Casa Assombrada', 'Terror', 2020, 21.90),
+('O Diário', 'Drama', 2017, 14.50),
+('Paixão de Verão', 'Romance', 2022, 26.90),
+('Corrida Mortal', 'Ação', 2019, 22.90),
+('O Enigma', 'Suspense', 2021, 30.00),
+('Vida no Campo', 'Drama', 2016, 13.90),
+('Missão Espacial', 'Ficção Científica', 2024, 44.90),
+('O Reino Perdido', 'Fantasia', 2023, 38.90),
+('Dragões de Gelo', 'Fantasia', 2022, 35.50),
+('A Escolha', 'Romance', 2018, 17.50),
+('Cidade em Chamas', 'Ação', 2021, 29.50),
+('O Hacker', 'Suspense', 2020, 23.90),
+('Família Feliz', 'Comédia', 2017, 15.90),
+('Lendas Antigas', 'Fantasia', 2019, 24.90),
+('Viagem no Tempo', 'Ficção Científica', 2023, 40.90),
+('O Julgamento', 'Drama', 2021, 27.90),
+('Pesadelo Real', 'Terror', 2018, 18.90),
+('O Tesouro Escondido', 'Aventura', 2020, 26.50),
+('Coração Valente', 'Drama', 2019, 20.90),
+('Perigo Máximo', 'Ação', 2024, 45.90),
+('A Vila', 'Terror', 2016, 13.50),
+('Meu Melhor Amigo', 'Comédia', 2022, 28.50),
+('Destino Cruzado', 'Romance', 2021, 25.90),
+('Além das Estrelas', 'Ficção Científica', 2020, 32.90),
+('O Feiticeiro', 'Fantasia', 2018, 22.50),
+('Caçada Final', 'Suspense', 2023, 37.90),
+('Operação Oceano', 'Aventura', 2019, 24.50),
+('Amigos para Sempre', 'Comédia', 2024, 33.90),
+('A Última Noite', 'Terror', 2022, 29.90),
+('Império do Crime', 'Ação', 2021, 31.90),
+('Luzes da Cidade', 'Drama', 2017, 16.50),
+('O Recomeço', 'Romance', 2023, 34.50),
+('Universo Infinito', 'Ficção Científica', 2024, 46.90);
+
+
+
+
+
+-- SELECT coluna FROM tabela
+SELECT nome
+FROM cliente;
+SELECT * 
+FROM cliente;
+
+-- id = 9
+
+SELECT * 
+from cliente
+WHERE id = 9;
+
+SELECT * 
+from cliente
+WHERE id > 7;
+
+SELECT * 
+from cliente
+WHERE nome <> 'Bruno';
+
+SELECT * 
+from cliente
+WHERE nome = 'Bruno'
+	and id = 11;
+
+SELECT * 
+from cliente
+WHERE nome = 'Bruno'
+	or nome = 'Jessica';
+
+SELECT * 
+from cliente
+WHERE cliente.nome = 'Bruno'
+	or cliente.nome = 'Jessica'
+	or cliente.id = 7; --  >  <  <=  >=  =  !=
+
+select id
+from cliente
+where nome = "Loudes"
+	or email = ""
+	or telefone = 999999999;
+
+SELECT * 
+from cliente
+where email not like "%@gmail%";
+
+
+
+
+
+drop IF EXISTS table aluguel;
+drop  table IF EXISTS filme_aluguel;
+pragma foreign_keys = on;
+
+CREATE TABLE IF NOT EXISTS aluguel (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	data_aluguel text,
+	data_devolucao text,
+	quantidade int,
+	valor_total DECIMAL(10,2),
+	id_cliente integer,
+	foreign key (id_cliente)
+	references cliente(id)
+);
+
+create table IF NOT EXISTS filme_aluguel (
+	id integer PRIMARY KEY AUTOINCREMENT,
+	id_filme integer,
+	id_aluguel integer,
+	quantidade int,
+	foreign key (id_filme)
+	references filme(id),
+	foreign key (id_aluguel)
+	references aluguel(id)
+);
+
+select * from filme_aluguel;
